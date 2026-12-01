@@ -543,7 +543,7 @@ const ICONS: { Icon: (props: { size?: number }) => ReactNode; name: string; sour
   { Icon: MailIcon, name: 'MailIcon', source: 'Material mail (filled)' },
   { Icon: MoreHorizIcon, name: 'MoreHorizIcon', source: 'Material more_horiz (filled)' },
   { Icon: ArrowLeftIcon, name: 'ArrowLeftIcon', source: 'Lucide arrow-left' },
-  { Icon: LockIcon, name: 'LockIcon', source: 'Lucide lock' },
+  { Icon: LockIcon, name: 'LockIcon', source: 'Material lock (filled)' },
   { Icon: DragHandleIcon, name: 'DragHandleIcon', source: 'Material drag_indicator (filled)' },
   { Icon: LoaderIcon, name: 'LoaderIcon', source: 'Lucide loader-circle' },
   { Icon: HeightIcon, name: 'HeightIcon', source: 'Material height (filled)' },
