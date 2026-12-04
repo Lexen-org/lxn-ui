@@ -63,6 +63,7 @@ import {
   GridViewIcon,
   OpenCircleIcon,
   CarIcon,
+  DeleteIcon,
   FloatingDock,
   type FloatingDockPosition,
   TooltipController,
@@ -559,6 +560,7 @@ const ICONS: { Icon: (props: { size?: number }) => ReactNode; name: string; sour
   { Icon: GridViewIcon, name: 'GridViewIcon', source: 'Lucide layout-grid' },
   { Icon: OpenCircleIcon, name: 'OpenCircleIcon', source: 'Material Rounded radio_button_unchecked' },
   { Icon: CarIcon, name: 'CarIcon', source: 'Ionicons car-sport' },
+  { Icon: DeleteIcon, name: 'DeleteIcon', source: 'Material delete (filled)' },
 ];
 
 function TokensIconsSection() {
