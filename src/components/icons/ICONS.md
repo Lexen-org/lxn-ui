@@ -50,7 +50,7 @@ independently-drawn glyphs; those files are now gone, migrated below.
 | `HeartIcon`        | Lucide `heart` (classic path)                  | ISC        | Explicit ask 2026-11-24. Default-view toggle; `filled` = on. Same glyph inventory-dashboard uses. |
 | `GridViewIcon`     | Lucide `layout-grid`                           | ISC        | Explicit ask 2026-11-24. Grid side of a list/grid toggle; same glyph inventory-dashboard uses. |
 | `OpenCircleIcon`   | Google Material Icons Rounded `radio_button_unchecked` | Apache-2.0 | Explicit ask 2026-11-24. Incomplete step, the empty partner of `CheckCircleIcon`. Path verified against `google/material-design-icons` `src/toggle/radio_button_unchecked/materialiconsround/24px.svg`. |
-| `CarIcon`          | Ionicons `car-sport` (filled)                  | MIT        | Explicit ask 2026-11-24. Vehicle placeholder where there's no photo. Path verified against `ionic-team/ionicons` `src/svg/car-sport.svg`. Native 512 viewBox kept. |
+| `CarIcon`          | Ionicons `logo-model-s` (filled)               | MIT        | Explicit ask 2026-11-24 (car-sport); swapped to logo-model-s 2026-12-07 on explicit ask. Vehicle placeholder where there's no photo. Path copied from shadcn.io/icon/ion-logo-model-s, not yet verified against `ionic-team/ionicons`. Native 512 viewBox kept. |
 | `DeleteIcon`       | Google Material Icons `delete` (filled)        | Apache-2.0 | Explicit ask 2026-12-04. Row delete on settings pages; same path as inventory-dashboard's `DeleteIcon` (Views manager). Not `TrashIcon` (Lucide stroke). |
 
 ## Verifying a glyph

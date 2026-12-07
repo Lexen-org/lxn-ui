@@ -559,7 +559,7 @@ const ICONS: { Icon: (props: { size?: number }) => ReactNode; name: string; sour
   { Icon: (p) => <HeartIcon {...p} filled />, name: 'HeartIcon filled', source: 'Lucide heart (classic), filled prop' },
   { Icon: GridViewIcon, name: 'GridViewIcon', source: 'Lucide layout-grid' },
   { Icon: OpenCircleIcon, name: 'OpenCircleIcon', source: 'Material Rounded radio_button_unchecked' },
-  { Icon: CarIcon, name: 'CarIcon', source: 'Ionicons car-sport' },
+  { Icon: CarIcon, name: 'CarIcon', source: 'Ionicons logo-model-s' },
   { Icon: DeleteIcon, name: 'DeleteIcon', source: 'Material delete (filled)' },
 ];
 
