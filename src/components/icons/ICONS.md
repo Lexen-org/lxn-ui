@@ -50,7 +50,8 @@ independently-drawn glyphs; those files are now gone, migrated below.
 | `HeartIcon`        | Lucide `heart` (classic path)                  | ISC        | Explicit ask 2026-11-24. Default-view toggle; `filled` = on. Same glyph inventory-dashboard uses. |
 | `GridViewIcon`     | Lucide `layout-grid`                           | ISC        | Explicit ask 2026-11-24. Grid side of a list/grid toggle; same glyph inventory-dashboard uses. |
 | `OpenCircleIcon`   | Google Material Icons Rounded `radio_button_unchecked` | Apache-2.0 | Explicit ask 2026-11-24. Incomplete step, the empty partner of `CheckCircleIcon`. Path verified against `google/material-design-icons` `src/toggle/radio_button_unchecked/materialiconsround/24px.svg`. |
-| `CarIcon`          | Ionicons `car-sport` (filled)                  | MIT        | Explicit ask 2026-11-24. Vehicle placeholder where there's no photo. Path verified against `ionic-team/ionicons` `src/svg/car-sport.svg`. Native 512 viewBox kept. |
+| `CarIcon`          | Ionicons `car-sport` (filled)                  | MIT        | Explicit ask 2026-11-24; briefly logo-model-s then the tracing on 2026-12-07, back to car-sport the same day once the tracing turned out to be placeholder-only. General-purpose car (what Bubble uses outside placeholders). Path verified against `ionic-team/ionicons` `src/svg/car-sport.svg`. Native 512 viewBox kept. |
+| `CarPlaceholderIcon` | Traced from the Bubble app's car icon (filled) | n/a        | Explicit ask 2026-12-07. Missing vehicle photo and empty states only, as the Bubble app. Ben's tracing (Union.svg) of the Bubble icon, original source not found. 150x104 artwork, viewBox squared to `0 -23 150 150`. |
 | `DeleteIcon`       | Google Material Icons `delete` (filled)        | Apache-2.0 | Explicit ask 2026-12-04. Row delete on settings pages; same path as inventory-dashboard's `DeleteIcon` (Views manager). Not `TrashIcon` (Lucide stroke). |
 
 ## Verifying a glyph
