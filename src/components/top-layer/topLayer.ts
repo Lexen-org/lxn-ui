@@ -66,3 +66,36 @@ export function placeAbsolute(panel: HTMLElement, left: number, top: number): vo
   }
   panel.style.transform = `translate3d(${snapToDevicePixel(left - originX)}px, ${snapToDevicePixel(top - originY)}px, 0)`;
 }
+
+export type PanelSide = 'below' | 'above';
+
+/**
+ * Places a select's panel below its trigger when it fits, else above when
+ * there is more room there, capping `list` to the room on that side
+ * (2026-12-08). Pass back the side it returns for as long as the panel stays
+ * open, so filtering the list never makes the panel jump across the trigger;
+ * pass `null` on the first placement of each open.
+ */
+export function placeBelowOrAbove(
+  trigger: HTMLElement,
+  panel: HTMLElement,
+  list: HTMLElement | null,
+  left: number,
+  gap: number,
+  edge: number,
+  side: PanelSide | null,
+): PanelSide {
+  const rect = trigger.getBoundingClientRect();
+  if (list) list.style.maxHeight = '';
+  const natural = panel.offsetHeight;
+  const below = window.innerHeight - edge - rect.bottom - gap;
+  const above = rect.top - gap - edge;
+  const chosen = side ?? (natural <= below || below >= above ? 'below' : 'above');
+  const room = chosen === 'below' ? below : above;
+  if (list && natural > room) {
+    list.style.maxHeight = `${Math.max(room - (natural - list.offsetHeight), 120)}px`;
+  }
+  const top = chosen === 'below' ? rect.bottom + gap : rect.top - gap - panel.offsetHeight;
+  placeAbsolute(panel, left, top);
+  return chosen;
+}

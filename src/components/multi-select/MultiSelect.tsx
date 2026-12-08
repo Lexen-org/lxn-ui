@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { CheckIcon, SearchIcon } from '../icons/icons';
-import { placeAbsolute, showInTopLayer, TOP_LAYER_CLASS } from '../top-layer/topLayer';
+import { placeBelowOrAbove, showInTopLayer, TOP_LAYER_CLASS, type PanelSide } from '../top-layer/topLayer';
 import { useTouchTap } from '../touch-tap/useTouchTap';
 import { SelectTriggerChrome } from '../select-trigger-chrome/SelectTriggerChrome';
 import './multi-select.css';
@@ -174,6 +174,7 @@ export function MultiSelect({
   const defaultHighlight = () => (touchRef.current ? null : 0);
   const triggerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const sideRef = useRef<PanelSide | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const optionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const listboxId = useId();
@@ -308,25 +309,27 @@ export function MultiSelect({
   }, [open]);
 
   useLayoutEffect(() => {
-    if (!open) return;
+    if (!open) {
+      sideRef.current = null;
+      return;
+    }
     const trigger = triggerRef.current;
     const panel = panelRef.current;
     if (!trigger || !panel) return;
     showInTopLayer(panel);
 
     // In the top layer (topLayer.ts). `position: absolute` in document
-    // coordinates, not `position: fixed`, and always below — see
-    // SingleSelect.tsx's own reposition() for the iOS keyboard/scroll-rate
-    // reasoning (2026-09-25).
+    // coordinates, not `position: fixed` — see SingleSelect.tsx's own
+    // reposition() for the iOS keyboard/scroll-rate reasoning (2026-09-25).
+    // Below, or above when there's no room below (placeBelowOrAbove).
     const reposition = () => {
       const rect = trigger.getBoundingClientRect();
       const width = Math.max(rect.width, MIN_PANEL_WIDTH);
       const maxLeft = Math.max(EDGE_MARGIN, window.innerWidth - EDGE_MARGIN - width);
       const left = Math.min(Math.max(rect.left, EDGE_MARGIN), maxLeft);
-      const top = rect.bottom + ANCHOR_GAP;
 
       panel.style.width = `${width}px`;
-      placeAbsolute(panel, left, top);
+      sideRef.current = placeBelowOrAbove(trigger, panel, listRef.current, left, ANCHOR_GAP, EDGE_MARGIN, sideRef.current);
     };
 
     reposition();

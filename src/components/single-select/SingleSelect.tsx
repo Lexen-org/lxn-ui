@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { CheckIcon } from '../icons/icons';
-import { placeAbsolute, showInTopLayer, TOP_LAYER_CLASS } from '../top-layer/topLayer';
+import { placeBelowOrAbove, showInTopLayer, TOP_LAYER_CLASS, type PanelSide } from '../top-layer/topLayer';
 import { SelectTriggerChrome } from '../select-trigger-chrome/SelectTriggerChrome';
 import './single-select.css';
 
@@ -166,6 +166,8 @@ export function SingleSelect({
   const defaultHighlight = () => (touchRef.current ? null : 0);
   const triggerRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
+  const sideRef = useRef<PanelSide | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const optionRefs = useRef<(HTMLDivElement | null)[]>([]);
   const listboxId = useId();
@@ -246,7 +248,10 @@ export function SingleSelect({
   }, [open, highlightedIndex]);
 
   useLayoutEffect(() => {
-    if (!open) return;
+    if (!open) {
+      sideRef.current = null;
+      return;
+    }
     const trigger = triggerRef.current;
     const panel = panelRef.current;
     if (!trigger || !panel) return;
@@ -268,14 +273,12 @@ export function SingleSelect({
       const maxLeft = Math.max(EDGE_MARGIN, window.innerWidth - EDGE_MARGIN - width);
       const left = Math.min(Math.max(rect.left, EDGE_MARGIN), maxLeft);
 
-      // Always below — no flip-above when space runs out. The old
-      // space-aware choice measured against a viewport height that iOS
-      // doesn't shrink for the keyboard, and flipping mid-interaction read as
-      // the panel jumping around (2026-09-25). Below-only is predictable.
-      const top = rect.bottom + ANCHOR_GAP;
-
+      // Below, or above when there's no room below (2026-12-08; it was
+      // below-only from 2026-09-25 because flipping mid-interaction read as
+      // the panel jumping). The side is now chosen once per open and kept,
+      // so it can't jump while typing or when the iOS keyboard opens.
       panel.style.width = `${width}px`;
-      placeAbsolute(panel, left, top);
+      sideRef.current = placeBelowOrAbove(trigger, panel, listRef.current, left, ANCHOR_GAP, EDGE_MARGIN, sideRef.current);
     };
 
     reposition();
@@ -475,7 +478,7 @@ export function SingleSelect({
             .filter(Boolean)
             .join(' ')}
         >
-          <div id={listboxId} className="lxn-single-select-list" role="listbox">
+          <div ref={listRef} id={listboxId} className="lxn-single-select-list" role="listbox">
             {isLoading ? (
               <div className="lxn-l4 lxn-single-select-empty">Searching…</div>
             ) : options.length === 0 ? (
