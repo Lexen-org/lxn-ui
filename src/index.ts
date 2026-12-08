@@ -46,6 +46,7 @@ export {
   GridViewIcon,
   OpenCircleIcon,
   CarIcon,
+  CarPlaceholderIcon,
   DeleteIcon,
 } from './components/icons/icons';
 export type { IconProps } from './components/icons/icons';
